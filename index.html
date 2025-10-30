@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio — [Nama Kamu]</title>
+  <meta name="description" content="Portfolio [Nama Kamu] — Data Analyst / [Peran Kamu]" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f19;      /* dark navy */
+      --card: #121826;    /* card surface */
+      --soft: #1b2335;    /* soft panels */
+      --text: #e6e9f2;    /* main text */
+      --muted: #a5adcb;   /* secondary text */
+      --accent: #19c37d;  /* green accent */
+      --accent-2: #7c5cff;/* purple accent */
+      --border: #2a3553;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; color: var(--text); background: radial-gradient(80vw 80vh at 80% -10%, rgba(124,92,255,0.25), rgba(25,195,125,0.12) 30%, rgba(11,15,25,0) 60%), var(--bg); }
+    a { color: var(--text); text-decoration: none; }
+    .container { width: min(1100px, 92%); margin: 0 auto; }
+    header { position: sticky; top: 0; backdrop-filter: saturate(1.2) blur(8px); background: linear-gradient(to bottom, rgba(11,15,25,0.9), rgba(11,15,25,0.6) 60%, rgba(11,15,25,0)); border-bottom: 1px solid rgba(255,255,255,0.05); z-index: 50; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .brand { display: flex; gap: 10px; align-items: center; font-weight: 700; letter-spacing: 0.3px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(145deg, var(--accent), var(--accent-2)); box-shadow: 0 0 0 3px rgba(25,195,125,0.15), 0 0 0 6px rgba(124,92,255,0.12); }
+    .menu a { opacity: 0.85; padding: 8px 12px; border-radius: 10px; }
+    .menu a:hover { background: rgba(255,255,255,0.06); }
+
+    .hero { display: grid; gap: 18px; padding: 72px 0 36px; }
+    .kicker { color: var(--accent); font-weight: 600; letter-spacing: 0.4px; font-size: 14px; text-transform: uppercase; }
+    h1 { font-size: clamp(28px, 4.2vw, 48px); margin: 0; line-height: 1.12; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: clamp(15px, 2.4vw, 18px); max-width: 68ch; }
+
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--border); background: linear-gradient(180deg, var(--soft), #0e1424); padding: 12px 16px; border-radius: 12px; font-weight: 600; }
+    .btn:hover { border-color: rgba(255,255,255,0.25); transform: translateY(-1px); transition: 120ms ease; }
+    .btn.primary { background: linear-gradient(180deg, rgba(25,195,125,0.2), rgba(25,195,125,0.08)); border-color: rgba(25,195,125,0.35); }
+
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(12, 1fr); }
+    .card { grid-column: span 12; background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+    .card:hover { border-color: rgba(255,255,255,0.25); }
+    .card h3 { margin: 4px 0 6px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .pill { display: inline-block; font-size: 12px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,0.04); margin: 3px 6px 0 0; }
+
+    .section-title { display: flex; align-items: center; gap: 10px; margin: 36px 0 12px; }
+    .section-title h2 { margin: 0; font-size: 20px; letter-spacing: 0.2px; }
+    .line { flex: 1; height: 1px; background: linear-gradient(to right, rgba(124,92,255,0.4), rgba(25,195,125,0.0)); }
+
+    .projects .card { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .projects .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .projects .links a { font-size: 13px; opacity: .9; padding: 6px 10px; border-radius: 10px; border:1px solid var(--border); }
+    .projects .links a:hover { background: rgba(255,255,255,0.06); }
+
+    .footer { margin: 42px 0 64px; color: var(--muted); text-align: center; font-size: 13px; }
+
+    @media (min-width: 720px) {
+      .card { grid-column: span 6; }
+      .projects .card { grid-template-columns: 2fr 3fr; align-items: start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand"><span class="dot"></span><span>[Nama Kamu]</span></div>
+        <div class="menu">
+          <a href="#projects">Proyek</a>
+          <a href="#skills">Keahlian</a>
+          <a href="#contact">Kontak</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="kicker">Portfolio</div>
+      <h1>Halo, saya [Nama Kamu] — <span style="background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent;">[Peran/Headline]</span></h1>
+      <p class="sub">Ringkas tentang diri kamu (1–2 kalimat). Contoh: Data Analyst yang fokus pada <em>SQL</em>, <em>Power BI</em>, dan <em>automasi data</em> untuk pameran & events. Suka membangun dashboard interaktif dan pipeline data yang rapi.</p>
+      <div class="actions">
+        <a class="btn primary" href="[Link Portofolio/Dashboard]" target="_blank">Lihat Dashboard</a>
+        <a class="btn" href="[Link CV atau Google Drive]" target="_blank">Unduh CV</a>
+        <a class="btn" href="#contact">Kontak</a>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-title"><h2>Proyek Terpilih</h2><div class="line"></div></div>
+      <div class="grid projects">
+        <article class="card">
+          <div>
+            <div class="pill">Power BI</div>
+            <h3>📊 [Judul Proyek 1]</h3>
+            <p>Deskripsi singkat 1–2 kalimat: tujuan, data yang dipakai, insight utama, dan dampak (mis. +15% engagement).</p>
+            <div class="links" style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+              <a href="[Link Demo/Report]" target="_blank">Demo</a>
+              <a href="[Link Repo/Code]" target="_blank">Kode</a>
+              <a href="[Link Blog/Write-up]" target="_blank">Tulisan</a>
+            </div>
+          </div>
+          <div>
+            <p style="margin-top:0; color: var(--muted); font-size: 14px;">Tantangan & solusi: jelaskan teknik (mis. DAX, M Query, RLS) dan hasil bisnisnya. Tambahkan 3–5 poin:</p>
+            <ul style="margin-top:6px; line-height:1.7;">
+              <li>Mengolah 70k+ records pengunjung (Power Query, DAX).</li>
+              <li>Segmentasi buyer & exhibitor otomatis.</li>
+              <li>Dashboard kinerja harian untuk tim sales/ops.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="pill">SQL / BigQuery</div>
+            <h3>🗄️ [Judul Proyek 2]</h3>
+            <p>Deskripsi singkat proyek berbasis SQL: ETL, analitik kohort, churn, dsb.</p>
+            <div class="links" style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+              <a href="[Link Notebook/Query]" target="_blank">Notebook</a>
+              <a href="[Link Repo]" target="_blank">Repo</a>
+            </div>
+          </div>
+          <div>
+            <p style="margin-top:0; color: var(--muted); font-size: 14px;">Sorot query penting & hasil:</p>
+            <ul style="margin-top:6px; line-height:1.7;">
+              <li>Optimasi query 3× lebih cepat (CTE & index).</li>
+              <li>Validasi data & quality checks otomatis.</li>
+              <li>Insight: top 10 kategori produk & buyer journey.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="pill">Automation</div>
+            <h3>⚙️ [Judul Proyek 3]</h3>
+            <p>Contoh automasi Python/R/Apps Script—mis. split PDF, kirim WA/email, scraping.</p>
+            <div class="links" style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+              <a href="[Link Repo]" target="_blank">Repo</a>
+              <a href="[Link Demo]" target="_blank">Demo</a>
+            </div>
+          </div>
+          <div>
+            <p style="margin-top:0; color: var(--muted); font-size: 14px;">Teknologi & hasil:</p>
+            <ul style="margin-top:6px; line-height:1.7;">
+              <li>Schedule job harian dengan logging & retry.</li>
+              <li>Notifikasi otomatis ke tim via WA/email.</li>
+              <li>Penghematan waktu kerja ±8 jam/minggu.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-title"><h2>Keahlian</h2><div class="line"></div></div>
+      <div class="card" style="display:flex; gap:10px; flex-wrap:wrap;">
+        <span class="pill">SQL</span>
+        <span class="pill">Power BI (DAX, Power Query)</span>
+        <span class="pill">Excel (Power Query)</span>
+        <span class="pill">Python / R</span>
+        <span class="pill">BigQuery</span>
+        <span class="pill">Tableau</span>
+        <span class="pill">Notion</span>
+        <span class="pill">Git & GitHub</span>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-title"><h2>Kontak</h2><div class="line"></div></div>
+      <div class="grid">
+        <div class="card" style="grid-column: span 12; display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn" href="mailto:[email kamu]">📧 Email</a>
+            <a class="btn" href="https://wa.me/[62xxxxxxxxxx]" target="_blank">💬 WhatsApp</a>
+            <a class="btn" href="[Link LinkedIn]" target="_blank">💼 LinkedIn</a>
+            <a class="btn" href="[Link Portfolio/Notion]" target="_blank">🌐 Portfolio</a>
+          </div>
+          <p style="color: var(--muted); margin:0;">Atau kirim pesan melalui <strong>Formspree</strong> / <strong>Google Forms</strong> dan embed di sini.</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer">© <span id="year"></span> [Nama Kamu]. Dibuat dengan ♥ dan GitHub Pages.</p>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
